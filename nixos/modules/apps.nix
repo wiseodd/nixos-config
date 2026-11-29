@@ -108,6 +108,7 @@
     tk
     uv
     go
+    rustup
     lisette
 
     # Documents and typesetting
