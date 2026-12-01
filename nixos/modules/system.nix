@@ -54,8 +54,16 @@
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    enableSSHSupport = false;
   };
+
+  # SSH keys come from 1Password at the machine. Over SSH, keep the agent
+  # forwarded from the client.
+  environment.extraInit = ''
+    if [ -z "$SSH_CONNECTION" ]; then
+      export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+    fi
+  '';
 
   # GTK settings
   programs.dconf.enable = true;
