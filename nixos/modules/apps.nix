@@ -109,7 +109,6 @@
     uv
     go
     rustup
-    lisette
 
     # Documents and typesetting
     typst
