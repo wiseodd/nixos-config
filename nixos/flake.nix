@@ -2,7 +2,7 @@
   description = "My NixOS flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";

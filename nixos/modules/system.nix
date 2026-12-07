@@ -102,10 +102,8 @@
   };
 
   # CPU scheduling
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    package = pkgs.scx.rustscheds;
-    scheduler = "scx_bpfland";
-    extraArgs = [ ];
+    config.default_sched = "scx_bpfland";
   };
 }

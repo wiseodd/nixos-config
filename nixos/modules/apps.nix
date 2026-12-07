@@ -112,12 +112,12 @@
 
     # Documents and typesetting
     typst
-    texlive.combined.scheme-full
+    texliveFull
     pandoc
     pdftk
 
     # Applications
-    proton-vpn # Current official Proton VPN client
+    proton-vpn
     megasync
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.euro-office-desktopeditors
     vscodium

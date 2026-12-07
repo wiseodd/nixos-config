@@ -21,13 +21,11 @@
       enable = true;
       extraConfig = ''
         [Daemon]
-        DeviceScale=an-integer-scaling-factor
+        DeviceScale=2
       '';
     };
 
     # Silent boot
-    initrd.systemd.enable = true;
-    initrd.verbose = false;
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"
