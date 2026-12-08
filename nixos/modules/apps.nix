@@ -8,7 +8,6 @@
   environment.systemPackages = with pkgs; [
     neovim
     wget
-    git
     stdenv.cc
     gcc
     gnumake
@@ -147,6 +146,13 @@
   ];
 
   programs.fish.enable = true;
+
+  # Git, with credentials (e.g. Overleaf tokens) saved in gnome-keyring
+  programs.git = {
+    enable = true;
+    package = pkgs.git.override { withLibsecret = true; };
+    config.credential.helper = "libsecret";
+  };
 
   programs.firefox = {
     enable = true;
