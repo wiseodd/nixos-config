@@ -7,6 +7,10 @@
   hardware.graphics.enable = true;
   hardware.bluetooth.enable = true;
 
+  # Logitech receiver udev rules + Solaar (keyboard backlight timeouts, etc.)
+  hardware.logitech.wireless.enable = true;
+  programs.solaar.enable = true;
+
   # Power management
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
