@@ -34,7 +34,7 @@
     starship
 
     # Terminal
-    alacritty
+    ghostty
     foot
 
     # GTK stuffs
