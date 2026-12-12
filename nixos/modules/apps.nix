@@ -222,7 +222,11 @@
     ];
 
     overrides.settings = {
-      global.Environment.TZ = "America/Toronto";
+      global = {
+        Environment.TZ = "America/Toronto";
+        # Let sandboxed apps read the user's fontconfig (sans-serif -> Inter Display)
+        Context.filesystems = [ "xdg-config/fontconfig:ro" ];
+      };
 
       "org.zotero.Zotero"."Session Bus Policy"."org.freedesktop.secrets" = "talk";
 
