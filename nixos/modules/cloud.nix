@@ -71,6 +71,16 @@ let
       };
       preStart = ''
         umask 077
+        # A killed rclone can leave a disconnected FUSE mount blocking mkdir.
+        mount="$HOME/${folder}"
+        if ! error=$(LC_ALL=C stat -- "$mount" 2>&1) &&
+          [[ "$error" == *"Transport endpoint is not connected" ]] &&
+          ${pkgs.gawk}/bin/awk -v path="$mount" '
+            $5 == path && $(NF-2) == "fuse.rclone" && $(NF-1) == "${remote}:" { found = 1 }
+            END { exit !found }
+          ' /proc/self/mountinfo; then
+          /run/wrappers/bin/fusermount3 -uz "$mount"
+        fi
         mkdir -p "$HOME/${folder}" "$HOME/.local/share/nautilus/scripts"
         ln -sfn "${saveOffline drive}" "$HOME/.local/share/nautilus/scripts/Save ${label} Copy Offline"
       '';
