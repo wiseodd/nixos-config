@@ -16,10 +16,12 @@ Step-by-step:
 
    # ...
    ```
- 3. Install git and stow
-   ```sh
-   sudo nixos-rebuild switch
-   ```
+3. Install git and stow
+
+```sh
+sudo nixos-rebuild switch
+```
+
 4. Clone this repo
    ```sh
    git clone git@github.com:wiseodd/nixos-config.git ~/nixos-config
@@ -40,13 +42,31 @@ Step-by-step:
    sudo mv /etc/nixos /etc/nixos-BAK
    sudo mkdir /etc/nixos
    ```
+
 9 Link the repo files
-   ```sh
-   sudo stow -t /etc/nixos nixos
-   ```
+
+```sh
+sudo stow -t /etc/nixos nixos
+```
+
 10. Install and reboot.
-   ```sh
-   cd nixos
-   sudo nixos-rebuild switch --flake .#{YOUR_HOST_NAME}
-   systemctl reboot
-   ```
+
+```sh
+cd nixos
+sudo nixos-rebuild switch --flake .#{YOUR_HOST_NAME}
+systemctl reboot
+```
+
+## Cloud drives
+
+The shared `nixos/modules/cloud.nix` generates an on-demand mount and a
+Nautilus offline-copy action for each entry in `drives`. Each service skips
+startup until its rclone remotes exist with the expected types.
+
+| Service      | Mount         | Required rclone remotes |
+| ------------ | ------------- | ----------------------- |
+| proton-drive | ~/ProtonDrive | proton (protondrive)    |
+
+On each machine, run `rclone config` as your normal user and create a
+`proton` remote of type `protondrive`. After rebuilding, run
+`systemctl --user start proton-drive` and open `~/ProtonDrive` in Nautilus.

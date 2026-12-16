@@ -8,6 +8,7 @@
   imports = [
     ./modules/apps.nix
     ./modules/boot.nix
+    ./modules/cloud.nix
     ./modules/desktop.nix
     ./modules/fonts.nix
     ./modules/hardware.nix
