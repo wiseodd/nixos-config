@@ -266,10 +266,9 @@
   # Default applications
   xdg.mime.enable = true;
   xdg.mime.defaultApplications = {
-    "application/pdf" = "firefox.desktop";
+    "application/pdf" = "evince.desktop";
     "text/html" = "brave-origin.desktop";
     "x-scheme-handler/http" = "brave-origin.desktop";
     "x-scheme-handler/https" = "brave-origin.desktop";
-    "inode/directory" = "dev.noctalia.luciole.desktop";
   };
 }
