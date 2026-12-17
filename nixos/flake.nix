@@ -49,6 +49,17 @@
             inputs.noctalia-greeter.nixosModules.default
           ];
         };
+
+	xps13 = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./configuration.nix
+            ./hosts/xps13.nix
+            ./hosts/xps13-hardware-configuration.nix
+            inputs.nix-flatpak.nixosModules.nix-flatpak
+            inputs.noctalia-greeter.nixosModules.default
+          ];
+        };
       };
     };
 }
