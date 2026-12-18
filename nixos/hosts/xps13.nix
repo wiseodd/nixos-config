@@ -20,6 +20,9 @@
 
   # ACPI and USB-C chargers can have different names. Ignore battery updates.
   services.udev.extraRules = ''
+    # Disable the built-in touchscreen without affecting the touchpad.
+    ACTION=="add", SUBSYSTEM=="input", KERNEL=="input[0-9]*", ATTR{name}=="LXST2024:00 1FD2:5010", ATTR{inhibited}="1"
+
     ACTION=="add|change|remove", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains|USB*|Wireless", RUN+="${pkgs.systemd}/bin/systemctl --no-block restart xps-power-profile.service"
   '';
 
@@ -30,7 +33,8 @@
 
   systemd.services.xps-power-profile = {
     description = "Select the XPS power profile for the current power source";
-    wantedBy = [ "multi-user.target" ];
+    # The daemon starts after multi-user.target, so select the profile later.
+    wantedBy = [ "graphical.target" ];
     after = [ "power-profiles-daemon.service" ];
     wants = [ "power-profiles-daemon.service" ];
     path = [ pkgs.power-profiles-daemon pkgs.systemd ];
