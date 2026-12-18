@@ -46,7 +46,7 @@
           passwordless-sync-users = [ user ];
           settings = {
             user.default = user;
-            session.default = "hyprland";
+            session.default = "umbriel";
             appearance = {
               scheme = "Synced";
               hide_logo = true;

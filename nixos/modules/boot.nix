@@ -20,7 +20,6 @@
     plymouth = {
       enable = true;
       extraConfig = ''
-        [Daemon]
         DeviceScale=2
       '';
     };
