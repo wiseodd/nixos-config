@@ -11,9 +11,21 @@
 
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
 
-  # Apply the profile at boot and whenever the AC adapter changes state.
+  # Keep an external display usable with the lid shut when docked.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+    HandleLidSwitchDocked = "ignore";
+  };
+
+  # ACPI and USB-C chargers can have different names. Ignore battery updates.
   services.udev.extraRules = ''
-    ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="ADP1", RUN+="${pkgs.systemd}/bin/systemctl --no-block restart xps-power-profile.service"
+    ACTION=="add|change|remove", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains|USB*|Wireless", RUN+="${pkgs.systemd}/bin/systemctl --no-block restart xps-power-profile.service"
+  '';
+
+  # The charger may have been connected or removed during suspend.
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemctl --no-block restart xps-power-profile.service
   '';
 
   systemd.services.xps-power-profile = {
@@ -21,10 +33,10 @@
     wantedBy = [ "multi-user.target" ];
     after = [ "power-profiles-daemon.service" ];
     wants = [ "power-profiles-daemon.service" ];
-    path = [ pkgs.power-profiles-daemon ];
+    path = [ pkgs.power-profiles-daemon pkgs.systemd ];
     serviceConfig.Type = "oneshot";
     script = ''
-      if [[ $(< /sys/class/power_supply/ADP1/online) == 1 ]]; then
+      if systemd-ac-power; then
         powerprofilesctl set balanced
       else
         powerprofilesctl set power-saver
