@@ -50,7 +50,7 @@
           ];
         };
 
-	xps13 = nixpkgs.lib.nixosSystem {
+        xps13 = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
             ./configuration.nix

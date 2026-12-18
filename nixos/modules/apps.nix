@@ -27,6 +27,25 @@
     mako
     zathura
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (
+      let
+        pname = "artcraft-launcher";
+        version = "0.21.0";
+        src = fetchurl {
+          url = "https://github.com/storytold/craft-launcher/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
+          sha256 = "b85d4f58ecfb7c9d9315e474951d47373c4d53f580bd5495d52f9a95c164c0ee";
+        };
+        contents = appimageTools.extract { inherit pname version src; };
+      in
+      appimageTools.wrapType2 {
+        inherit pname version src;
+        extraInstallCommands = ''
+          mkdir -p $out/share
+          cp -r ${contents}/usr/share/applications $out/share/
+          cp -r ${contents}/usr/share/icons $out/share/
+        '';
+      }
+    )
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.wlr-utils
     difftastic
 
