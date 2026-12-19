@@ -137,10 +137,17 @@
     pdftk
 
     # Applications
+    cryptomator
     proton-vpn
     megasync
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.euro-office-desktopeditors
     vscodium
+    (mpv.override {
+      scripts = with mpvScripts; [
+        uosc
+        thumbfast
+      ];
+    })
 
     # Webcam
     v4l-utils

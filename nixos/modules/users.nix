@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -12,8 +13,8 @@
       "networkmanager"
       "wheel"
       "libvirtd"
-      "docker"
-    ];
+    ]
+    ++ lib.optional config.virtualisation.docker.enable "docker";
     shell = pkgs.fish;
     packages = with pkgs; [ ];
   };
