@@ -9,11 +9,11 @@
 
   programs.umbriel.enable = true;
 
-  # Screen sharing and screenshot support
   xdg.portal = {
     enable = true;
 
     extraPortals = with pkgs; [
+      config.programs.luciole.package
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
     ];
@@ -26,7 +26,11 @@
       ];
       "org.freedesktop.impl.portal.ScreenCast" = [ "umbriel" ];
       "org.freedesktop.impl.portal.Screenshot" = [ "umbriel" ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
     };
   };
 }

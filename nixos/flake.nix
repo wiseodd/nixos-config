@@ -8,7 +8,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    luciole.url = "github:noctalia-dev/luciole";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
