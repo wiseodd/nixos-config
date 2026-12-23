@@ -21,7 +21,6 @@
     evince
     wl-clipboard
     vifm
-    nautilus
     grim
     slurp
     mako
@@ -292,6 +291,7 @@
   # Default applications
   xdg.mime.enable = true;
   xdg.mime.defaultApplications = {
+    "inode/directory" = "dev.noctalia.luciole.desktop";
     "application/pdf" = "evince.desktop";
     "text/html" = "brave-origin.desktop";
     "x-scheme-handler/http" = "brave-origin.desktop";

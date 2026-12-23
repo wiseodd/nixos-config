@@ -7,7 +7,10 @@
 {
   imports = [
     ./window-managers/umbriel.nix
+    inputs.luciole.nixosModules.default
   ];
+
+  programs.luciole.enable = true;
 
   # GTK interface
   programs.dconf.profiles.user.databases = [
